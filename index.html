@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เกมเก็บเหรียญ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+    }
+    h1 {
+      color: #333;
+    }
+    #coin {
+      width: 100px;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+    #coin:active {
+      transform: scale(0.9);
+    }
+    #score {
+      font-size: 24px;
+      margin: 20px;
+    }
+    #win {
+      font-size: 28px;
+      color: green;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>เกมเก็บเหรียญ 🪙</h1>
+  <p id="score">คะแนน: 0</p>
+  <img id="coin" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Gold_coin_icon.png" alt="coin">
+  <p id="win">🎉 คุณชนะแล้ว! 🎉</p>
+
+  <script>
+    let score = 0;
+    const target = 10; // กำหนดว่าต้องเก็บกี่เหรียญถึงจะชนะ
+    const coin = document.getElementById("coin");
+    const scoreText = document.getElementById("score");
+    const winText = document.getElementById("win");
+
+    coin.addEventListener("click", () => {
+      score++;
+      scoreText.textContent = "คะแนน: " + score;
+      if (score >= target) {
+        winText.style.display = "block";
+        coin.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
